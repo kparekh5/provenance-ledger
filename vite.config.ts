@@ -2,10 +2,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Served from https://kparekh5.github.io/draft-one-audit-trail/ — base must
+// Served from https://kparekh5.github.io/provenance-ledger/ — base must
 // match the GitHub Pages project path or asset URLs 404 in production.
 export default defineConfig({
-  base: '/draft-one-audit-trail/',
+  base: '/provenance-ledger/',
   plugins: [react()],
   test: {
     environment: 'jsdom',

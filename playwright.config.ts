@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 4321
-const BASE_URL = `http://localhost:${PORT}/draft-one-audit-trail/`
+const BASE_URL = `http://localhost:${PORT}/provenance-ledger/`
 
 export default defineConfig({
   testDir: './e2e',

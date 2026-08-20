@@ -9,7 +9,7 @@ export function Header() {
       <div className="container header-banner__inner">
         <div className="header-banner__mast">
           <span className="kicker">Case File · Provenance Tool</span>
-          <h1 className="header-banner__title">Draft-One Audit Trail</h1>
+          <h1 className="header-banner__title">Provenance Ledger</h1>
         </div>
         <p className="header-banner__statement">
           Axon's Draft One deletes the original AI draft on export — EFF found there's no

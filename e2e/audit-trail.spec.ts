@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('loads with pre-filled seed text and an already-computed diff', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByRole('heading', { name: 'Draft-One Audit Trail' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Provenance Ledger' })).toBeVisible()
   await expect(page.getByLabel('AI draft, original')).toHaveValue(/14:32/)
   await expect(page.getByLabel('Officer final report, edited')).toHaveValue(/14:47/)
 

@@ -1,6 +1,6 @@
-# Draft-One Audit Trail
+# Provenance Ledger
 
-**Live demo:** https://kparekh5.github.io/draft-one-audit-trail/
+**Live demo:** https://kparekh5.github.io/provenance-ledger/
 
 A client-side tool that proves, cryptographically, exactly what an AI wrote vs. what a human editor changed — the exact safeguard investigators found missing in Axon's Draft One.
 

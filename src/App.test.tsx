@@ -14,7 +14,7 @@ describe('<App />', () => {
     render(<App />)
 
     expect(
-      screen.getByRole('heading', { name: 'Draft-One Audit Trail' }),
+      screen.getByRole('heading', { name: 'Provenance Ledger' }),
     ).toBeInTheDocument()
     const aiTextarea = screen.getByLabelText('AI draft, original') as HTMLTextAreaElement
     expect(aiTextarea.value).toContain('14:32')

@@ -1,5 +1,5 @@
 {
-  "name": "draft-one-audit-trail",
+  "name": "provenance-ledger",
   "private": true,
   "version": "0.0.0",
   "type": "module",
