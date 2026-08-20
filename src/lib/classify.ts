@@ -11,6 +11,10 @@ const DATE_SLASH_PATTERN = /\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/
 const MONTH_PATTERN =
   /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/i
 const CAPITALIZED_WORD_PATTERN = /\b[A-Z][a-zA-Z]*\b/g
+// Titles/abbreviations whose period is not a sentence boundary — without
+// this, "Mr. Reyneld" reads as sentence-initial and the surname change
+// underneath it gets discounted as ordinary capitalization.
+const ABBREVIATION_PATTERN = /\b(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|vs|Capt|Sgt|Lt)\.$/
 
 /**
  * Classifies a single diff hunk as MATERIAL (a fact: number, date/time, or
@@ -38,7 +42,8 @@ export function classifyHunk(hunk: DiffHunk): ChangeClassification {
 
   const precedingTrimmed = hunk.precedingContext.replace(/\s+$/, '')
   const isAtSentenceStart =
-    precedingTrimmed === '' || /[.!?]$/.test(precedingTrimmed)
+    !ABBREVIATION_PATTERN.test(precedingTrimmed) &&
+    (precedingTrimmed === '' || /[.!?]$/.test(precedingTrimmed))
 
   // At a sentence boundary, the leading word of each side is capitalized
   // by grammar, not because it's a proper noun — discount it before
