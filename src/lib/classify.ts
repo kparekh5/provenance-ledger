@@ -51,7 +51,8 @@ export function classifyHunk(hunk: DiffHunk): ChangeClassification {
   // counts as a name/place proxy.
   const significantCapWords = isAtSentenceStart
     ? capitalizedWords.filter(
-        (word) => word !== firstWord(hunk.deleteText) && word !== firstWord(hunk.insertText),
+        (word) =>
+          word !== firstWord(hunk.deleteText) && word !== firstWord(hunk.insertText),
       )
     : capitalizedWords
 

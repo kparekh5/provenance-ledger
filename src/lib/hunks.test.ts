@@ -29,20 +29,14 @@ describe('groupIntoHunks', () => {
 
   test('splits two edits separated by unchanged words into separate hunks', () => {
     const hunks = groupIntoHunks(
-      diffWords(
-        'Officer Reyneld left at 14:32.',
-        'Officer Reynolds left at 14:47.',
-      ),
+      diffWords('Officer Reyneld left at 14:32.', 'Officer Reynolds left at 14:47.'),
     )
     expect(hunks).toHaveLength(2)
   })
 
   test('a pure insertion with no deletion counterpart is one hunk', () => {
     const hunks = groupIntoHunks(
-      diffWords(
-        'The officer left the scene.',
-        'The officer quickly left the scene.',
-      ),
+      diffWords('The officer left the scene.', 'The officer quickly left the scene.'),
     )
     expect(hunks).toHaveLength(1)
     expect(hunks[0].deleteText.trim()).toBe('')

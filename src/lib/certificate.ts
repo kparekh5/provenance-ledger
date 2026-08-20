@@ -60,17 +60,24 @@ export async function buildCertificate(
   }
 }
 
+/** Single source of truth for the download filename, derived from the
+ * certificate's own timestamp — so the UI can display the exact filename
+ * a download produced instead of recomputing a possibly-different one. */
+export function certificateFilename(certificate: ProvenanceCertificate): string {
+  const unixTimestamp = Math.floor(new Date(certificate.generatedAt).getTime() / 1000)
+  return `provenance-certificate-${unixTimestamp}.json`
+}
+
 /** Triggers a client-side download of the certificate — a Blob + object
  * URL + synthetic <a download>, no server round trip. */
 export function downloadCertificate(certificate: ProvenanceCertificate): void {
   const json = JSON.stringify(certificate, null, 2)
   const blob = new Blob([json], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
-  const unixTimestamp = Math.floor(Date.now() / 1000)
 
   const link = document.createElement('a')
   link.href = url
-  link.download = `provenance-certificate-${unixTimestamp}.json`
+  link.download = certificateFilename(certificate)
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)

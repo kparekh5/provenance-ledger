@@ -31,15 +31,11 @@ export function computeDiffStats(
     else if (token.type === 'delete') wordsRemoved++
   }
 
-  const longerWordCount = Math.max(
-    countWords(originalText),
-    countWords(revisedText),
-  )
+  const longerWordCount = Math.max(countWords(originalText), countWords(revisedText))
   const editPercentage =
     longerWordCount === 0
       ? 0
-      : Math.round(((wordsAdded + wordsRemoved) / longerWordCount) * 1000) /
-        10
+      : Math.round(((wordsAdded + wordsRemoved) / longerWordCount) * 1000) / 10
 
   return { editPercentage, wordsAdded, wordsRemoved }
 }

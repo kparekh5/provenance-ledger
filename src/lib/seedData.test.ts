@@ -33,9 +33,7 @@ describe('seed data', () => {
   })
 
   test('flags the added exculpatory detail as MATERIAL', () => {
-    const addition = classified.find((c) =>
-      c.insert.includes('physically aggressive'),
-    )
+    const addition = classified.find((c) => c.insert.includes('physically aggressive'))
     expect(addition?.classification).toBe('MATERIAL')
   })
 

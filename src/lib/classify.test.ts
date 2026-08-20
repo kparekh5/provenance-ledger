@@ -10,15 +10,13 @@ function classifyChange(original: string, revised: string): string[] {
 
 describe('classifyHunk', () => {
   test('flags a corrected time as MATERIAL', () => {
-    expect(classifyChange('at 14:32 today', 'at 14:47 today')).toEqual([
-      'MATERIAL',
-    ])
+    expect(classifyChange('at 14:32 today', 'at 14:47 today')).toEqual(['MATERIAL'])
   })
 
   test('flags a corrected date as MATERIAL', () => {
-    expect(
-      classifyChange('filed on 3/4/2025 today', 'filed on 3/5/2025 today'),
-    ).toEqual(['MATERIAL'])
+    expect(classifyChange('filed on 3/4/2025 today', 'filed on 3/5/2025 today')).toEqual([
+      'MATERIAL',
+    ])
   })
 
   test('flags a corrected surname (multi-word capitalized token) as MATERIAL', () => {
@@ -37,8 +35,8 @@ describe('classifyHunk', () => {
   })
 
   test('does not flag an ordinary sentence-initial capital as MATERIAL', () => {
-    expect(
-      classifyChange('The officer left the scene.', 'She left the scene.'),
-    ).toEqual(['STYLE'])
+    expect(classifyChange('The officer left the scene.', 'She left the scene.')).toEqual([
+      'STYLE',
+    ])
   })
 })
