@@ -1,0 +1,105 @@
+/**
+ * Design tokens — "case file" direction: an evidence-log aesthetic that
+ * fits a tool about provenance and chain-of-custody. Serif for headlines
+ * (official-document feel), system sans for UI chrome, monospace reserved
+ * for anything that's literally data (hashes, timestamps, diff text) so
+ * the typography itself signals "this is the record."
+ */
+:root {
+  /* -- Light theme (paper / ink) -- */
+  --color-bg: #f3efe4;
+  --color-bg-texture: rgba(26, 22, 18, 0.02);
+  --color-surface: #fffdf8;
+  --color-surface-raised: #ffffff;
+  --color-border: rgba(26, 22, 18, 0.14);
+  --color-border-strong: rgba(26, 22, 18, 0.28);
+  --color-text: #201a12;
+  --color-text-dim: #5c5346;
+  --color-accent: #a8571f;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: rgba(168, 87, 31, 0.12);
+
+  --color-insert-bg: rgba(27, 122, 65, 0.16);
+  --color-insert-text: #145a33;
+  --color-delete-bg: rgba(179, 38, 30, 0.14);
+  --color-delete-text: #8f2318;
+
+  --color-material-bg: #f4dcc4;
+  --color-material-text: #7a3410;
+  --color-material-border: #c47a3c;
+  --color-style-bg: rgba(26, 22, 18, 0.06);
+  --color-style-text: #5c5346;
+  --color-style-border: rgba(26, 22, 18, 0.18);
+
+  --shadow-card: 0 1px 2px rgba(26, 22, 18, 0.06), 0 8px 24px rgba(26, 22, 18, 0.06);
+  --shadow-raised: 0 2px 4px rgba(26, 22, 18, 0.08), 0 16px 40px rgba(26, 22, 18, 0.1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #16140f;
+    --color-bg-texture: rgba(255, 250, 240, 0.025);
+    --color-surface: #1e1b15;
+    --color-surface-raised: #262119;
+    --color-border: rgba(255, 250, 240, 0.12);
+    --color-border-strong: rgba(255, 250, 240, 0.24);
+    --color-text: #f3efe4;
+    --color-text-dim: #b8ac97;
+    --color-accent: #e0973f;
+    --color-accent-text: #1a1409;
+    --color-accent-soft: rgba(224, 151, 63, 0.16);
+
+    --color-insert-bg: rgba(70, 201, 130, 0.18);
+    --color-insert-text: #7fe0a8;
+    --color-delete-bg: rgba(235, 100, 88, 0.18);
+    --color-delete-text: #f0968a;
+
+    --color-material-bg: rgba(224, 151, 63, 0.18);
+    --color-material-text: #f0b876;
+    --color-material-border: rgba(224, 151, 63, 0.45);
+    --color-style-bg: rgba(255, 250, 240, 0.07);
+    --color-style-text: #b8ac97;
+    --color-style-border: rgba(255, 250, 240, 0.18);
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+:root {
+  /* -- Typography -- */
+  --font-serif: ui-serif, Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, monospace;
+
+  --text-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.8rem + 0.15vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  --text-hero: clamp(2rem, 1.5rem + 2.2vw, 3.4rem);
+
+  /* -- Spacing -- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-section: clamp(2.5rem, 2rem + 2vw, 5rem);
+
+  /* -- Shape / motion -- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --duration-fast: 130ms;
+  --duration-normal: 240ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --content-width: 76rem;
+}

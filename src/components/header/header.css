@@ -1,0 +1,59 @@
+.header-banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+
+.header-banner__inner {
+  padding-block: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.header-banner__mast {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.header-banner__title {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+}
+
+.header-banner__statement {
+  color: var(--color-text-dim);
+  font-size: var(--text-sm);
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.header-banner__link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+.header-banner__disclaimer {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+  opacity: 0.85;
+  max-width: 68ch;
+}
+
+@media (min-width: 768px) {
+  .header-banner__inner {
+    padding-block: var(--space-md);
+  }
+
+  .header-banner__title {
+    font-size: var(--text-xl);
+  }
+}

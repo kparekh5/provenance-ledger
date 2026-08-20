@@ -1,0 +1,19 @@
+.app-main {
+  padding-bottom: var(--space-section);
+}
+
+.app-section {
+  margin-top: var(--space-lg);
+}
+
+.app-section__heading {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.app-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-lg);
+  color: var(--color-text-dim);
+  font-size: var(--text-xs);
+}

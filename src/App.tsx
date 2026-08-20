@@ -1,122 +1,73 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { CertificatePanel } from './components/certificate/CertificatePanel'
+import { DiffViewer } from './components/diff-viewer/DiffViewer'
+import { FlaggedChangesTable } from './components/flagged-changes/FlaggedChangesTable'
+import { Header } from './components/header/Header'
+import { ReportInput } from './components/report-input/ReportInput'
+import { StatTiles } from './components/stat-tiles/StatTiles'
+import { useReportCompare } from './hooks/useReportCompare'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+export function App() {
+  const {
+    aiDraft,
+    setAiDraft,
+    officerFinal,
+    setOfficerFinal,
+    result,
+    compare,
+    certificate,
+    isGeneratingCertificate,
+    generateCertificate,
+  } = useReportCompare()
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <Header />
+      <main className="container app-main">
+        <ReportInput
+          aiDraft={aiDraft}
+          officerFinal={officerFinal}
+          onAiDraftChange={setAiDraft}
+          onOfficerFinalChange={setOfficerFinal}
+          onCompare={compare}
+        />
 
-      <div className="ticks"></div>
+        <section aria-labelledby="results-heading" className="app-section">
+          <h2 id="results-heading" className="app-section__heading">
+            Diff Results
+          </h2>
+          <DiffViewer diff={result.diff} />
+          <StatTiles
+            editPercentage={result.stats.editPercentage}
+            wordsAdded={result.stats.wordsAdded}
+            wordsRemoved={result.stats.wordsRemoved}
+          />
+        </section>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <section aria-labelledby="flagged-heading" className="app-section">
+          <h2 id="flagged-heading" className="app-section__heading">
+            Flagged Changes
+          </h2>
+          <FlaggedChangesTable hunks={result.hunks} />
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <section aria-labelledby="certificate-heading" className="app-section">
+          <h2 id="certificate-heading" className="app-section__heading">
+            Certificate
+          </h2>
+          <CertificatePanel
+            certificate={certificate}
+            isGenerating={isGeneratingCertificate}
+            onGenerate={generateCertificate}
+          />
+        </section>
+      </main>
+      <footer className="app-footer">
+        <div className="container">
+          Built as a portfolio demonstration in response to EFF's Draft One transparency
+          findings. Not affiliated with or endorsed by Axon.
+        </div>
+      </footer>
     </>
   )
 }
-
-export default App
